@@ -2,7 +2,7 @@
 .about-section {
     width: 100%;
     padding: 100px 6%;
-    background: #f8fafb;
+    background: #ffffff;
     overflow: hidden;
 }
 
@@ -31,7 +31,7 @@
     display: block;
 }
 
-.about-image-overlay {
+/* .about-image-overlay {
     position: absolute;
     bottom: 25px;
     left: 25px;
@@ -45,7 +45,7 @@
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1px;
-}
+} */
 
 .overlay-dot {
     width: 5px;
