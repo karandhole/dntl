@@ -361,7 +361,7 @@
   }
 
   .csr-impact-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr)!important;
   }
 
   .csr-cards-grid {
@@ -395,7 +395,7 @@
 
   .csr-impact-grid,
   .csr-cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr!important;
   }
 
   .csr-impact-heading h2,
