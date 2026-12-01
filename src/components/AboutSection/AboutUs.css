@@ -166,32 +166,11 @@
     margin: 0;
 }
 
-
 /* =========================================
-   POP-OUT ANIMATION - TITLE
+   POP-OUT ANIMATION - TITLE & DESCRIPTION
 ========================================= */
 
-.about-content h2 {
-    opacity: 0;
-    transform: scale(0.75);
-    transform-origin: center center;
-
-    transition:
-        opacity 0.7s ease,
-        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.about-content.logos-visible h2 {
-    opacity: 1;
-    transform: scale(1);
-    transition-delay: 0.1s;
-}
-
-
-/* =========================================
-   POP-OUT ANIMATION - PARAGRAPHS
-========================================= */
-
+.about-content h2,
 .about-content .about-description {
     opacity: 0;
     transform: scale(0.75);
@@ -202,19 +181,13 @@
         transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* All elements appear together */
+.about-content.logos-visible h2,
 .about-content.logos-visible .about-description {
     opacity: 1;
     transform: scale(1);
+    transition-delay: 0s;
 }
-
-.about-content.logos-visible .about-description:nth-of-type(1) {
-    transition-delay: 0.3s;
-}
-
-.about-content.logos-visible .about-description:nth-of-type(2) {
-    transition-delay: 0.5s;
-}
-
 
 /* =========================================
    POP-OUT ANIMATION - LOGOS
