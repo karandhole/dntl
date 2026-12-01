@@ -153,13 +153,13 @@
     max-width: 200px;
     height: 150px;
     object-fit: contain;
-    filter: grayscale(0%);
+    /* filter: grayscale(0%); */
 }
 
-.about-logo-list img:hover {
+/* .about-logo-list img:hover {
     filter: grayscale(10%);
     opacity: 1;
-}
+} */
 
 .about-logo-list h3 {
     color: green;

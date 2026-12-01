@@ -69,7 +69,37 @@ function AnimatedNumber({ target, suffix = "", start }) {
 
 export default function CompanyStats() {
   const sectionRef = useRef(null);
+  const headingRef = useRef(null);
+
   const [startCounting, setStartCounting] = useState(false);
+
+  useEffect(() => {
+    const heading = headingRef.current;
+
+    if (!heading) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          heading.classList.remove("stats-heading-visible");
+
+          void heading.offsetWidth;
+
+          heading.classList.add("stats-heading-visible");
+        } else {
+          heading.classList.remove("stats-heading-visible");
+        }
+      },
+      {
+        threshold: 0.2,
+        rootMargin: "0px",
+      }
+    );
+
+    observer.observe(heading);
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -100,7 +130,10 @@ export default function CompanyStats() {
     >
       <div className="company-stats-container">
 
-        <h2 className="company-stats-heading">
+        <h2
+          className="company-stats-heading"
+          ref={headingRef}
+        >
           DNTL Develops Technological Products,
           <br />
           Products Based On Green Chemistries &amp; Alternate
