@@ -101,9 +101,9 @@ const KeyActivities = () => {
             return (
               <div className="activity-card" key={activity.number}>
                 <div className="activity-card-top">
-                  <span className="activity-number">
+                  {/* <span className="activity-number">
                     {activity.number}
-                  </span>
+                  </span> */}
 
                   <div className="activity-icon">
                     <Icon size={25} />
