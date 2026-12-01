@@ -39,8 +39,8 @@
 
 .activities-heading p,
 .development-heading p {
-  color: #252e37;
-  font-size: 14px;
+  color: #181f26;
+  font-size: 1px;
   line-height: 1.8;
 }
 
@@ -96,7 +96,7 @@
 .development-card h3 {
   margin: 0 0 17px;
   color: var(--activity-dark);
-  font-size: 18px;
+  font-size:20px;
   font-weight: 700;
 }
 
@@ -112,8 +112,8 @@
   position: relative;
   padding-left: 18px;
   margin-bottom: 11px;
-  color: #68727c;
-  font-size: 13px;
+  color: #141c23;
+  font-size: 16px;
   line-height: 1.6;
 }
 

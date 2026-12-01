@@ -89,7 +89,7 @@
   margin: 0 0 15px;
 
   color: var(--deep-muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.95;
 }
 
@@ -143,13 +143,13 @@
 
 .deep-highlight strong {
   color: var(--deep-dark);
-  font-size: 13px;
-  font-weight: 750;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .deep-highlight small {
-  color: #929aa2;
-  font-size: 11px;
+  color: #152230;
+  font-size: 13px;
 }
 
 /* =====================================
