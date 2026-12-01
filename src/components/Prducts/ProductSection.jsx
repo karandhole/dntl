@@ -1,4 +1,5 @@
-import React from "react";
+
+import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, FlaskConical } from "lucide-react";
 
@@ -33,16 +34,55 @@ const products = [
 ];
 
 const ProductSection = () => {
+    const headingRef = useRef(null);
+
+    // Products title pop-out animation
+    useEffect(() => {
+        const heading = headingRef.current;
+
+        if (!heading) return;
+
+        if (!("IntersectionObserver" in window)) {
+            heading.classList.add("products-heading-visible");
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    heading.classList.remove("products-heading-visible");
+
+                    void heading.offsetWidth;
+
+                    heading.classList.add("products-heading-visible");
+                } else {
+                    heading.classList.remove("products-heading-visible");
+                }
+            },
+            {
+                threshold: 0.2,
+                rootMargin: "0px"
+            }
+        );
+
+        observer.observe(heading);
+
+        return () => observer.disconnect();
+    }, []);
+
     return (
         <section className="products-section">
             <div className="products-container">
 
                 <div className="products-header">
                     <div>
-                        <span className="products-subtitle">PRODUCTS</span>
-                       
+                        <span
+                            className="products-subtitle"
+                            ref={headingRef}
+                        >
+                            PRODUCTS
+                        </span>
                     </div>
-
                 </div>
 
                 <div className="products-carousel-wrapper">
@@ -88,13 +128,17 @@ const ProductSection = () => {
                                         <span className="product-number">
                                             {String(index + 1).padStart(2, "0")}
                                         </span>
+
                                         <div className="product-icon">
                                             <FlaskConical size={25} />
                                         </div>
                                     </div>
 
                                     <div className="product-card-content">
-                                        <span className="product-label">SPECIALTY CHEMICAL</span>
+                                        <span className="product-label">
+                                            SPECIALTY CHEMICAL
+                                        </span>
+
                                         <h3>{product.name}</h3>
 
                                         <div className="product-cas">
@@ -115,11 +159,17 @@ const ProductSection = () => {
                     </Swiper>
 
                     <div className="products-navigation">
-                        <button className="products-prev" aria-label="Previous products">
+                        <button
+                            className="products-prev"
+                            aria-label="Previous products"
+                        >
                             <ArrowLeft size={20} />
                         </button>
 
-                        <button className="products-next" aria-label="Next products">
+                        <button
+                            className="products-next"
+                            aria-label="Next products"
+                        >
                             <ArrowRight size={20} />
                         </button>
                     </div>
