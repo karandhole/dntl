@@ -126,7 +126,7 @@ const ProductSection = () => {
                                 <div className="product-card">
                                     <div className="product-card-top">
                                         <span className="product-number">
-                                            {String(index + 1).padStart(2, "0")}
+                                           
                                         </span>
 
                                         <div className="product-icon">
