@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
@@ -25,14 +25,49 @@ const services = [
 ];
 
 const PlantServices = () => {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const elements = sectionRef.current?.querySelectorAll(".plant-pop");
+
+    if (!elements?.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) =>
+        element.classList.add("plant-visible")
+      );
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("plant-visible");
+          } else {
+            entry.target.classList.remove("plant-visible");
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -30px 0px",
+      }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="plant-services-section">
+    <section className="plant-services-section" ref={sectionRef}>
       <div className="plant-services-container">
 
         <div className="plant-services-header">
-          <h2>PLANT AND SERVICES</h2>
+          <h2 className="plant-pop">PLANT AND SERVICES</h2>
 
-          <p>
+          <p className="plant-pop plant-delay-1">
             We are committed to the environment and the safety and security
             of our people, both within the premises and nearby communities.
             Our process and quality control ensures zero effluent discharge
@@ -41,14 +76,15 @@ const PlantServices = () => {
         </div>
 
         <div className="plant-services-grid">
-          {services.map((service) => (
-            <div className="plant-service-card" key={service.id}>
-
+          {services.map((service, index) => (
+            <div
+              className={`plant-service-card plant-pop ${
+                index === 0 ? "plant-delay-1" : "plant-delay-2"
+              }`}
+              key={service.id}
+            >
               <div className="plant-service-icon">
-                <img
-                  src={service.icon}
-                  alt={service.title}
-                />
+                <img src={service.icon} alt={service.title} />
               </div>
 
               <div className="plant-service-content">
@@ -61,7 +97,6 @@ const PlantServices = () => {
                   <ArrowUpRight size={17} />
                 </Link>
               </div>
-
             </div>
           ))}
         </div>

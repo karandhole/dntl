@@ -287,3 +287,43 @@
     font-size: 12px;
   }
 }
+
+
+
+/* ==============================
+   SCROLL POP-OUT ANIMATION
+================================ */
+
+.plant-pop {
+  opacity: 0;
+  transform: translateY(45px) scale(0.92);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.plant-pop.plant-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered animation */
+
+.plant-delay-1 {
+  transition-delay: 0.15s;
+}
+
+.plant-delay-2 {
+  transition-delay: 0.3s;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .plant-pop {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
