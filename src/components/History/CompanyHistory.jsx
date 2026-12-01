@@ -2,7 +2,6 @@
 import "./CompanyHistory.css";
 import { useEffect, useRef } from "react";
 
-
 const history = [
     {
         year: "2021",
@@ -44,14 +43,49 @@ const history = [
 
 const CompanyHistory = () => {
     const timelineRef = useRef(null);
+    const headingRef = useRef(null);
 
+    // Heading pop-out animation
+    useEffect(() => {
+        const heading = headingRef.current;
+
+        if (!heading) return;
+
+        if (!("IntersectionObserver" in window)) {
+            heading.classList.add("heading-visible");
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    heading.classList.remove("heading-visible");
+
+                    void heading.offsetWidth;
+
+                    heading.classList.add("heading-visible");
+                } else {
+                    heading.classList.remove("heading-visible");
+                }
+            },
+            {
+                threshold: 0.2,
+                rootMargin: "0px"
+            }
+        );
+
+        observer.observe(heading);
+
+        return () => observer.disconnect();
+    }, []);
+
+    // Timeline card animation
     useEffect(() => {
         const items =
             timelineRef.current?.querySelectorAll(".history-item");
 
         if (!items?.length) return;
 
-        // Show all items if IntersectionObserver is unsupported
         if (!("IntersectionObserver" in window)) {
             items.forEach(item => {
                 item.classList.add("is-visible");
@@ -63,10 +97,12 @@ const CompanyHistory = () => {
             entries => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        // Play animation when entering viewport
+                        entry.target.classList.remove("is-visible");
+
+                        void entry.target.offsetWidth;
+
                         entry.target.classList.add("is-visible");
                     } else {
-                        // Reset animation when leaving viewport
                         entry.target.classList.remove("is-visible");
                     }
                 });
@@ -89,10 +125,11 @@ const CompanyHistory = () => {
 
                 {/* Heading */}
 
-                <div className="company-history-heading">
-                    
+                <div
+                    className="company-history-heading"
+                    ref={headingRef}
+                >
                     <h2>COMPANY HISTORY</h2>
-                   
                 </div>
 
                 {/* Timeline */}
@@ -130,7 +167,10 @@ const CompanyHistory = () => {
 
                                 <div className="history-card-body">
                                     <h4>{item.title}</h4>
-                                    <p>{item.description}</p>
+
+                                    {item.description && (
+                                        <p>{item.description}</p>
+                                    )}
                                 </div>
 
                             </div>
@@ -141,9 +181,6 @@ const CompanyHistory = () => {
                     <div className="history-end-dot"></div>
 
                 </div>
-
-                {/* Footer */}
-
 
             </div>
 

@@ -18,6 +18,7 @@
     margin: auto;
 }
 
+
 /* =====================================
    HEADING
 ===================================== */
@@ -25,6 +26,20 @@
 .company-history-heading {
     text-align: center;
     margin-bottom: 22px;
+
+    /* Pop-out initial state */
+    opacity: 0;
+    transform: scale(0.75);
+    transform-origin: center center;
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.company-history-heading.heading-visible {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .company-history-heading span {
@@ -37,15 +52,12 @@
 }
 
 .company-history-heading h2 {
-    
-
     font-weight: 900;
     font-size: 44px;
     color: #4b2443;
     line-height: 43px;
     text-align: center;
     margin: 0;
-    
 }
 
 .company-history-heading p {
@@ -55,6 +67,7 @@
     line-height: 1.5;
 }
 
+
 /* =====================================
    TIMELINE
 ===================================== */
@@ -63,6 +76,7 @@
     position: relative;
     padding: 8px 0 5px;
 }
+
 
 /* Center line */
 
@@ -76,6 +90,7 @@
     transform: translateX(-50%);
     border-radius: 10px;
 }
+
 
 /* Starting and ending points */
 
@@ -100,6 +115,7 @@
     bottom: 0;
 }
 
+
 /* =====================================
    TIMELINE ITEMS
 ===================================== */
@@ -111,8 +127,6 @@
     margin-bottom: -20px;
     box-sizing: border-box;
 
-    /* Initial animation state */
-
     opacity: 0;
     transform: translateY(35px);
 
@@ -120,6 +134,7 @@
         opacity 0.65s ease,
         transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 
 /* Left cards */
 
@@ -140,6 +155,7 @@
     transform: translateY(0);
 }
 
+
 /* =====================================
    TIMELINE POINTS
 ===================================== */
@@ -152,7 +168,6 @@
     height: 18px;
 
     background: var(--peach);
-    /* border: 3px solid #fff; */
     border-radius: 50%;
 
     box-sizing: border-box;
@@ -165,6 +180,7 @@
         opacity 0.5s ease,
         transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 
 /* Left point */
 
@@ -186,6 +202,7 @@
     transform: translateY(0) scale(1);
 }
 
+
 /* =====================================
    HISTORY CARDS
 ===================================== */
@@ -204,6 +221,7 @@
 .history-card:hover {
     box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
 }
+
 
 /* Card arrows */
 
@@ -229,6 +247,7 @@
     border-right: 10px solid var(--blue);
 }
 
+
 /* =====================================
    YEAR HEADER
 ===================================== */
@@ -247,7 +266,7 @@
     margin: 0;
     color: #111;
     font-size: 16px;
-     font-family: "Alegreya Sans", Arial, Helvetica, sans-serif;
+    font-family: "Alegreya Sans", Arial, Helvetica, sans-serif;
 }
 
 .history-left .history-card-header h3 {
@@ -257,6 +276,7 @@
 .history-right .history-card-header h3 {
     text-align: left;
 }
+
 
 /* =====================================
    DESCRIPTION
@@ -279,6 +299,7 @@
     margin: 0;
 }
 
+
 /* =====================================
    FOOTER
 ===================================== */
@@ -300,6 +321,7 @@
     font-weight: 800;
     letter-spacing: 1.2px;
 }
+
 
 /* =====================================
    TABLET
@@ -333,6 +355,8 @@
     }
 
 }
+
+
 /* =====================================
    MOBILE
 ===================================== */
@@ -349,11 +373,13 @@
 
     .company-history-heading h2 {
         font-size: 23px;
+        line-height: 1.3;
     }
 
     .company-history-heading p {
         font-size: 11px;
     }
+
 
     /* Move center line to left */
 
@@ -363,20 +389,24 @@
         width: 2px;
     }
 
-    
+
+    /* Starting and ending points */
+
     .history-start-dot {
-        left: 0px;
+        left: 0;
         width: 14px;
         height: 14px;
         bottom: 20px;
         transform: translateX(-50%);
     }
+
     .history-end-dot {
         left: 8px;
         width: 14px;
         height: 14px;
         transform: translateX(-50%);
     }
+
 
     /* All cards on right */
 
@@ -395,6 +425,7 @@
         transform: translateY(0);
     }
 
+
     /* Mobile points */
 
     .history-dot,
@@ -406,6 +437,7 @@
         width: 16px;
         height: 16px;
     }
+
 
     /* Year header - alternating colors */
 
@@ -428,6 +460,7 @@
         color: #020202;
     }
 
+
     /* Mobile description */
 
     .history-card-body {
@@ -443,12 +476,14 @@
         line-height: 1.45;
     }
 
+
     /* Mobile pointer - matching header colors */
 
     .history-left .history-card::after {
         left: -8px;
         right: auto;
         top: 11px;
+
         border-top: 7px solid transparent;
         border-bottom: 7px solid transparent;
         border-right: 8px solid #ff9e7d;
@@ -459,11 +494,13 @@
         left: -8px;
         right: auto;
         top: 11px;
+
         border-top: 7px solid transparent;
         border-bottom: 7px solid transparent;
         border-right: 8px solid #91a8e4;
         border-left: 0;
     }
+
 
     /* Footer */
 
@@ -475,7 +512,9 @@
         font-size: 7px;
         letter-spacing: 0.5px;
     }
+
 }
+
 
 /* =====================================
    SMALL MOBILE
@@ -504,7 +543,9 @@
     .history-bottom span {
         font-size: 6px;
     }
+
 }
+
 
 /* =====================================
    ACCESSIBILITY
@@ -512,10 +553,16 @@
 
 @media (prefers-reduced-motion: reduce) {
 
+    .company-history-heading,
     .history-item,
     .history-dot,
     .history-card {
         transition: none !important;
+    }
+
+    .company-history-heading {
+        opacity: 1;
+        transform: none;
     }
 
     .history-item {
