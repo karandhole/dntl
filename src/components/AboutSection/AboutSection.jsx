@@ -7,31 +7,32 @@ const AboutSection = () => {
     const contentRef = useRef(null);
 
     useEffect(() => {
-        const elements = [
-            contentRef.current,
-            logoRef.current
-        ].filter(Boolean);
+        const content = contentRef.current;
+        const logos = logoRef.current;
+
+        const elements = [content, logos].filter(Boolean);
+
+        if (!("IntersectionObserver" in window)) {
+            elements.forEach((element) => {
+                element.classList.add("logos-visible");
+            });
+            return;
+        }
 
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        // Restart animation every time the element enters
-                        entry.target.classList.remove("logos-visible");
-
-                        // Force browser to restart CSS animation
-                        void entry.target.offsetWidth;
-
                         entry.target.classList.add("logos-visible");
-                    } else {
-                        // Reset animation after leaving viewport
-                        entry.target.classList.remove("logos-visible");
+
+                        // Animate only once
+                        observer.unobserve(entry.target);
                     }
                 });
             },
             {
-                threshold: 0.2,
-                rootMargin: "0px"
+                threshold: 0.1,
+                rootMargin: "0px",
             }
         );
 
@@ -39,9 +40,7 @@ const AboutSection = () => {
             observer.observe(element);
         });
 
-        return () => {
-            observer.disconnect();
-        };
+        return () => observer.disconnect();
     }, []);
 
     return (

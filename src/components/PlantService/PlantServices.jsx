@@ -28,44 +28,52 @@ const PlantServices = () => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    const elements = sectionRef.current?.querySelectorAll(".plant-pop");
+  const section = sectionRef.current;
+  if (!section) return;
 
-    if (!elements?.length) return;
+  const elements = section.querySelectorAll(
+    ".plant-pop, .plant-service-card"
+  );
 
-    if (!("IntersectionObserver" in window)) {
-      elements.forEach((element) =>
-        element.classList.add("plant-visible")
-      );
-      return;
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach((element) => {
+      element.classList.add("plant-visible");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("plant-visible");
+
+          // Stop observing this element after its first animation
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.1,
+      rootMargin: "0px",
     }
+  );
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("plant-visible");
-          } else {
-            entry.target.classList.remove("plant-visible");
-          }
-        });
-      },
-      {
-        threshold: 0.15,
-        rootMargin: "0px 0px -30px 0px",
-      }
-    );
+  elements.forEach((element) => {
+    observer.observe(element);
+  });
 
-    elements.forEach((element) => observer.observe(element));
-
-    return () => observer.disconnect();
-  }, []);
-
+  return () => observer.disconnect();
+}, []);
   return (
     <section className="plant-services-section" ref={sectionRef}>
       <div className="plant-services-container">
 
+        {/* SECTION HEADER */}
         <div className="plant-services-header">
-          <h2 className="plant-pop">PLANT AND SERVICES</h2>
+          <h2 className="plant-pop">
+            PLANT AND SERVICES
+          </h2>
 
           <p className="plant-pop plant-delay-1">
             We are committed to the environment and the safety and security
@@ -75,6 +83,7 @@ const PlantServices = () => {
           </p>
         </div>
 
+        {/* SERVICE CARDS */}
         <div className="plant-services-grid">
           {services.map((service, index) => (
             <div
@@ -84,7 +93,10 @@ const PlantServices = () => {
               key={service.id}
             >
               <div className="plant-service-icon">
-                <img src={service.icon} alt={service.title} />
+                <img
+                  src={service.icon}
+                  alt={service.title}
+                />
               </div>
 
               <div className="plant-service-content">
@@ -92,7 +104,10 @@ const PlantServices = () => {
 
                 <p>{service.description}</p>
 
-                <Link to={service.link} className="plant-read-more">
+                <Link
+                  to={service.link}
+                  className="plant-read-more"
+                >
                   <span>Read More</span>
                   <ArrowUpRight size={17} />
                 </Link>

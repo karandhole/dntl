@@ -69,41 +69,50 @@ function AnimatedNumber({ target, suffix = "", start }) {
 
 export default function CompanyStats() {
   const sectionRef = useRef(null);
-  const headingRef = useRef(null);
 
   const [startCounting, setStartCounting] = useState(false);
 
   useEffect(() => {
-    const heading = headingRef.current;
+    const section = sectionRef.current;
+    if (!section) return;
 
-    if (!heading) return;
+    const elements = section.querySelectorAll(".stats-pop");
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => {
+        element.classList.add("stats-visible");
+      });
+
+      setStartCounting(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          heading.classList.remove("stats-heading-visible");
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("stats-visible");
 
-          void heading.offsetWidth;
-
-          heading.classList.add("stats-heading-visible");
-        } else {
-          heading.classList.remove("stats-heading-visible");
-        }
+            // Observe only until the first animation
+            observer.unobserve(entry.target);
+          }
+        });
       },
       {
-        threshold: 0.2,
+        threshold: 0.1,
         rootMargin: "0px",
       }
     );
 
-    observer.observe(heading);
+    elements.forEach((element) => {
+      observer.observe(element);
+    });
 
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
-
     if (!section) return;
 
     const observer = new IntersectionObserver(
@@ -130,10 +139,8 @@ export default function CompanyStats() {
     >
       <div className="company-stats-container">
 
-        <h2
-          className="company-stats-heading"
-          ref={headingRef}
-        >
+        {/* HEADING */}
+        <h2 className="company-stats-heading stats-pop">
           DNTL Develops Technological Products,
           <br />
           Products Based On Green Chemistries &amp; Alternate
@@ -141,10 +148,17 @@ export default function CompanyStats() {
           Technologies
         </h2>
 
+        {/* STATS CARDS */}
         <div className="company-stats-grid">
-          {stats.map((stat) => (
+          {stats.map((stat, index) => (
             <div
-              className="company-stat-card"
+              className={`company-stat-card stats-pop ${
+                index === 0
+                  ? "stats-delay-1"
+                  : index === 1
+                  ? "stats-delay-2"
+                  : "stats-delay-3"
+              }`}
               key={stat.label}
             >
               <div className="company-stat-icon">

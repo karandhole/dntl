@@ -200,34 +200,49 @@
 }
 
 
-
-
 /* =====================================
-   HEADING POP-OUT ANIMATION
+   SCROLL POP-OUT ANIMATION
 ===================================== */
 
-.company-stats-heading {
+.stats-pop {
   opacity: 0;
   transform: scale(0.75);
   transform-origin: center center;
 
   transition:
-    opacity 0.7s ease,
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+
+  will-change: opacity, transform;
 }
 
-.company-stats-heading.stats-heading-visible {
+.stats-pop.stats-visible {
   opacity: 1;
   transform: scale(1);
 }
 
+/* =====================================
+   STAGGERED ANIMATION
+===================================== */
+
+.stats-delay-1 {
+  transition-delay: 0.15s;
+}
+
+.stats-delay-2 {
+  transition-delay: 0.3s;
+}
+
+.stats-delay-3 {
+  transition-delay: 0.45s;
+}
 
 /* =====================================
    REDUCED MOTION
 ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .company-stats-heading {
+  .stats-pop {
     opacity: 1;
     transform: none;
     transition: none;
