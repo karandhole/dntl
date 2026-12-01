@@ -40,14 +40,14 @@ export const products = {
     image: "/images/products/2-6-xylenol.jpg",
   },
 
-  valeronitrile: {
+  "valeronitrile": {
     id: 5,
     category: "Other Chemicals",
     name: "Valeronitrile",
     casNo: "110-59-8",
     synonyms: "Pentanenitrile",
     molecularFormula: "C5H9N",
-    image: "/images/products/valeronitrile.jpg",
+    image: "/images/products/Valeronitrile.jpg",
   },
 
   "methoxy-acetic-acid": {
