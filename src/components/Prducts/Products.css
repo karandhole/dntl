@@ -21,19 +21,19 @@
 
 .products-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: flex-end;
   gap: 30px;
   margin-bottom: 42px;
 }
 
 .products-subtitle {
-  display: inline-block;
-  color: #fc4f06;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 14px;
+   color: #21004c;
+    text-align: center;
+    font-size: 44px;
+    font-weight: 900;
+    margin: 0;
+  
 }
 
 .products-header h2 {

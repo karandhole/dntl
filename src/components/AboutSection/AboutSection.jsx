@@ -1,69 +1,76 @@
 
-import { ArrowUpRight, Globe2, Leaf, FlaskConical } from "lucide-react";
-import "./AboutUs.css";
 import { useEffect, useRef } from "react";
+import "./AboutUs.css";
+
 const AboutSection = () => {
-
     const logoRef = useRef(null);
+    const contentRef = useRef(null);
 
-useEffect(() => {
-    const logoSection = logoRef.current;
+    useEffect(() => {
+        const elements = [
+            contentRef.current,
+            logoRef.current
+        ].filter(Boolean);
 
-    if (!logoSection) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        // Restart animation every time the element enters
+                        entry.target.classList.remove("logos-visible");
 
-    const observer = new IntersectionObserver(
-        ([entry]) => {
-            if (entry.isIntersecting) {
-                logoSection.classList.add("logos-visible");
-            } else {
-                logoSection.classList.remove("logos-visible");
+                        // Force browser to restart CSS animation
+                        void entry.target.offsetWidth;
+
+                        entry.target.classList.add("logos-visible");
+                    } else {
+                        // Reset animation after leaving viewport
+                        entry.target.classList.remove("logos-visible");
+                    }
+                });
+            },
+            {
+                threshold: 0.2,
+                rootMargin: "0px"
             }
-        },
-        {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        }
-    );
+        );
 
-    observer.observe(logoSection);
+        elements.forEach((element) => {
+            observer.observe(element);
+        });
 
-    return () => observer.disconnect();
-}, []);
+        return () => {
+            observer.disconnect();
+        };
+    }, []);
+
     return (
         <section className="about-section">
             <div className="about-container">
 
-                {/* Left Image */}
+                {/* IMAGE */}
                 <div className="about-image-wrapper">
                     <img
                         src="/images/about/about.jpg"
                         alt="Deepak Novochem Technologies Limited"
                         className="about-main-image"
                     />
-
-                    {/* <div className="about-image-overlay">
-                        <span>Innovation</span>
-                        <span className="overlay-dot"></span>
-                        <span>Technology</span>
-                    </div> */}
-
-                    
                 </div>
 
-                {/* Right Content */}
-                <div className="about-content">
-
-                    {/* <div className="about-subtitle">
-                        <span className="about-line"></span>
-                        ABOUT OUR COMPANY
-                    </div> */}
-
+                {/* CONTENT */}
+                <div
+                    className="about-content"
+                    ref={contentRef}
+                >
                     <h2>
                         About Deepak Novochem
                         Technologies Limited
                     </h2>
 
-                    <p className="about-description">
+                    <p
+                        className="about-description"
+                        style={{ paddingBottom: "20px" }}
+                    >
                         Deepak Novochem Technologies Limited continues to
                         derive strength from the experienced promoters with
                         an established position in the organic chemical
@@ -83,44 +90,15 @@ useEffect(() => {
                         advanced materials and life sciences products.
                     </p>
 
-                    {/* Features */}
-                    <div className="about-features">
-                        <div className="about-feature">
-                            <div className="feature-icon">
-                                <FlaskConical size={21} />
-                            </div>
-                            <div>
-                                <h4>Innovation</h4>
-                                <span>Advanced technologies</span>
-                            </div>
-                        </div>
+                    {/* DIVIDER */}
+                    <div className="about-divider"></div>
 
-                        <div className="about-feature">
-                            <div className="feature-icon">
-                                <Leaf size={21} />
-                            </div>
-                            <div>
-                                <h4>Green Chemistry</h4>
-                                <span>Sustainable solutions</span>
-                            </div>
-                        </div>
-
-                        <div className="about-feature">
-                            <div className="feature-icon">
-                                <Globe2 size={21} />
-                            </div>
-                            <div>
-                                <h4>Global Presence</h4>
-                                <span>Customers in 20+ countries</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Logos */}
+                    {/* LOGOS */}
                     <div className="about-logos">
-                        
-
-                        <div className="about-logo-list" ref={logoRef}>
+                        <div
+                            className="about-logo-list"
+                            ref={logoRef}
+                        >
                             <img
                                 src="/images/about/logo02.jpg"
                                 alt="Association Logo 1"
@@ -130,15 +108,11 @@ useEffect(() => {
                                 src="/images/about/logo3.png"
                                 alt="Association Logo 2"
                             />
-                             <h3 style={{color:"green"}}>ZERO LIQUID DISCHARGE</h3>
-                            {/* <img
-                                src="/images/about/logo03.png"
-                                alt="Association Logo 3"
-                            /> */}
+
+                            <h3>ZERO LIQUID DISCHARGE</h3>
                         </div>
                     </div>
 
-                   
                 </div>
             </div>
         </section>

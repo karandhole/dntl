@@ -39,20 +39,10 @@ const ProductSection = () => {
 
                 <div className="products-header">
                     <div>
-                        <span className="products-subtitle">OUR PRODUCTS</span>
-                        <h2>
-                            Specialty Chemicals.
-                             Exceptional Quality.
-                        </h2>
-                        <p>
-                            Explore our range of high-performance specialty chemicals
-                            engineered for diverse industrial applications.
-                        </p>
+                        <span className="products-subtitle">PRODUCTS</span>
+                       
                     </div>
 
-                    <Link to="/products" className="products-view-all">
-                        View All Products <ArrowUpRight size={18} />
-                    </Link>
                 </div>
 
                 <div className="products-carousel-wrapper">

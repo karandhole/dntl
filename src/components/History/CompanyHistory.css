@@ -37,11 +37,15 @@
 }
 
 .company-history-heading h2 {
-    color: #48233f;
-    font-size: clamp(24px, 3vw, 45px);
-    font-weight: 800;
+    
+
+    font-weight: 900;
+    font-size: 44px;
+    color: #4b2443;
+    line-height: 43px;
+    text-align: center;
     margin: 0;
-    letter-spacing: 1px;
+    
 }
 
 .company-history-heading p {
@@ -242,8 +246,8 @@
 .history-card-header h3 {
     margin: 0;
     color: #111;
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 16px;
+     font-family: "Alegreya Sans", Arial, Helvetica, sans-serif;
 }
 
 .history-left .history-card-header h3 {
@@ -263,10 +267,9 @@
 }
 
 .history-card-body h4 {
-    color: #1c1818;
-    font-size: 16px;
+    font-family: "Alegreya Sans", Arial, Helvetica, sans-serif;
     font-weight: 500;
-    margin: 0 0 3px;
+    font-size: 18px;
 }
 
 .history-card-body p {
