@@ -123,10 +123,9 @@
 }
 
 .about-description {
-    color: #181f1d;
-    font-size: 16px;
-    line-height: 1.95;
-    margin-bottom: 18px;
+    font-size: 19px;
+    color: #000000;
+    line-height: 28px;
     text-align: justify;
 }
 
