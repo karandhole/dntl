@@ -144,10 +144,6 @@ const CompanyHistory = () => {
 
                 {/* Footer */}
 
-                <div className="history-bottom">
-                    <span>2007 — PRESENT</span>
-                    <span>GROWING THROUGH INNOVATION</span>
-                </div>
 
             </div>
 
