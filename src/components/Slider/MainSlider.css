@@ -43,6 +43,7 @@
 }
 
 
+
 .slide-title {
   color: #f8f3f3 !important;
   -webkit-text-fill-color: #f8f3f3 !important;
@@ -57,57 +58,49 @@
   backface-visibility: hidden;
   will-change: transform, opacity;
 
-  /* Boundary 50px outside the title */
   clip-path: inset(-100px -50px);
 
-  animation: smoothTitle 8s infinite;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation: smoothTitle 10s infinite;
 }
 
 @keyframes smoothTitle {
+  /* Start oversized and clipped */
   0% {
     opacity: 0;
     transform: scale(1.8);
     clip-path: inset(-100px 50% -100px 50%);
   }
 
-  5% {
+  /* Smooth appearance */
+  8% {
     opacity: 1;
   }
 
+  /* Slowly reach original size */
   35% {
     opacity: 1;
     transform: scale(1);
     clip-path: inset(-100px -50px);
   }
 
+  /* Stay visible */
   75% {
     opacity: 1;
     transform: scale(1);
     clip-path: inset(-100px -50px);
   }
 
+  /* Smooth disappearance */
   100% {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.92);
     clip-path: inset(-100px 50% -100px 50%);
   }
 }
-@keyframes smoothParagraph {
-  0%, 10% {
-    opacity: 0;
-    transform: translateY(15px);
-  }
 
-  20%, 75% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
+/* Smooth animation timing */
+.slide-title {
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Large screens */
