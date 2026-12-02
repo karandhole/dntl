@@ -31,54 +31,7 @@ const CareersMain = () => {
 
       {/* Hero Section */}
      
-      {/* Introduction */}
-      <section className="careers-intro">
-        <div>
-          <span className="career-eyebrow">CAREERS AT DNTL</span>
-          <h2>Where Talent Meets Opportunity</h2>
-        </div>
-
-        <p>
-          At DNTL, we value people who are passionate about learning,
-          taking responsibility and growing together. Explore our
-          current openings and discover an opportunity to be part
-          of our journey.
-        </p>
-      </section>
-
-      {/* Why DNTL */}
-      <section className="career-highlights">
-        <div className="career-highlight">
-          <div className="career-highlight-icon">
-            <Users size={23} />
-          </div>
-          <div>
-            <h3>People First</h3>
-            <p>A collaborative and supportive work environment.</p>
-          </div>
-        </div>
-
-        <div className="career-highlight">
-          <div className="career-highlight-icon">
-            <BriefcaseBusiness size={23} />
-          </div>
-          <div>
-            <h3>Career Growth</h3>
-            <p>Opportunities to develop skills and grow professionally.</p>
-          </div>
-        </div>
-
-        <div className="career-highlight">
-          <div className="career-highlight-icon">
-            <Building2 size={23} />
-          </div>
-          <div>
-            <h3>Meaningful Work</h3>
-            <p>Contribute to innovation in specialty chemicals.</p>
-          </div>
-        </div>
-      </section>
-
+    
       {/* Current Openings */}
       <section className="career-openings" id="current-openings">
         <div className="career-section-heading">

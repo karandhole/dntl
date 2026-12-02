@@ -47,7 +47,7 @@ const ProductPage = () => {
           <div className="products-heading">
             <div>
               
-              <h2>Our <em>Products</em></h2>
+             
             </div>
 
           

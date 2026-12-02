@@ -9,7 +9,7 @@ const sustainabilityLogos = [
   },
   {
     name: "Sustainability Initiative 2",
-    image: "/images/about/logo01.jpg",
+    image: "/images/about/logo3.png",
   },
   {
     name: "ZERO LIQUID DISCHARGE",
