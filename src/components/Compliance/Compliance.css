@@ -64,14 +64,14 @@
 .compliance-officer-info > span {
   color: #fc4f06;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 1.5px;
 }
 
 .compliance-heading h2 {
   margin: 8px 0 0;
   font-size: 30px;
-  letter-spacing: -0.8px;
+  letter-spacing: 0px;
 }
 
 .compliance-count {
@@ -129,9 +129,10 @@
 
 .compliance-policy h3 {
   margin: 0;
-  font-size: 15px;
-  font-weight: 650;
+  font-size: 18px;
+  font-weight: 500;
   line-height: 1.5;
+  color: #000;
 }
 
 .compliance-pdf {
@@ -139,8 +140,8 @@
   align-items: center;
   gap: 7px;
   color: #fc4f06;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0.6px;
 }
 
@@ -175,13 +176,13 @@
 
 .compliance-officer-info h3 {
   margin: 5px 0 3px;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .compliance-officer-info p {
   margin: 0;
   color: #161b1f;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .compliance-officer > a {
@@ -189,8 +190,8 @@
   align-items: center;
   gap: 7px;
   color: #fc4f06;
-  font-size: 13px;
-  font-weight: 650;
+  font-size: 16px;
+  font-weight: 500;
   text-decoration: none;
 }
 

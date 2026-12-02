@@ -49,7 +49,7 @@ const Compliance1 = () => {
                             <span className="compliance-label">DOCUMENTS & GUIDELINES</span>
                             <h2>Company Policies</h2>
                         </div>
-                        <span className="compliance-count">06 POLICIES</span>
+                        
                     </div>
 
                     <div className="compliance-list">
@@ -66,7 +66,7 @@ const Compliance1 = () => {
                                 </div>
 
                                 <span className="compliance-number">
-                                    {String(index + 1).padStart(2, "0")}
+                                    {/* {String(index + 1).padStart(2, "0")} */}
                                 </span>
 
                                 <h3>{policy.title}</h3>
