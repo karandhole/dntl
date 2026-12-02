@@ -84,13 +84,8 @@ const ApplicationsPage = () => {
             <section className="applications-section">
                 <div className="applications-container">
                     <div className="applications-heading">
-                        <div>
-                            <span>OUR INDUSTRIES</span>
-                            <h2>
-                                Where We <em>Make an Impact</em>
-                            </h2>
-                        </div>
-                        <p>Specialty chemicals for diverse industrial needs.</p>
+                        
+                       
                     </div>
 
                     <div className="applications-grid">
