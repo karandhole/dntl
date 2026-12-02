@@ -59,7 +59,7 @@
 
 .vision-box:hover,
 .mission-box:hover {
-  transform: translateY(-5px);
+  /* transform: translateY(-5px); */
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.09);
 }
 
