@@ -544,3 +544,63 @@
     transition: none !important;
   }
 }
+
+
+/* =========================================
+   SMOOTH APPLICATION CARD ENTRANCE
+========================================= */
+
+.applications-grid .application-card {
+  opacity: 1;
+  animation: cardEntrance 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Entrance animation */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.96);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Staggered appearance */
+.applications-grid .application-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.applications-grid .application-card:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.applications-grid .application-card:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.applications-grid .application-card:nth-child(4) {
+  animation-delay: 0.55s;
+}
+
+.applications-grid .application-card:nth-child(5) {
+  animation-delay: 0.7s;
+}
+
+.applications-grid .application-card:nth-child(6) {
+  animation-delay: 0.85s;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .applications-grid .application-card {
+    animation: none !important;
+    opacity: 1;
+    filter: none;
+  }
+}
+
