@@ -135,9 +135,7 @@ const ProductSection = () => {
                                     </div>
 
                                     <div className="product-card-content">
-                                        <span className="product-label">
-                                            SPECIALTY CHEMICAL
-                                        </span>
+                                       
 
                                         <h3>{product.name}</h3>
 
