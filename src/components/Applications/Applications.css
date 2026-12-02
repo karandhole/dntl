@@ -546,6 +546,7 @@
 }
 
 
+
 /* =========================================
    SMOOTH APPLICATION CARD ENTRANCE
 ========================================= */
@@ -555,18 +556,16 @@
   animation: cardEntrance 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Entrance animation */
+/* Smooth entrance without blur */
 @keyframes cardEntrance {
   from {
     opacity: 0;
     transform: translateY(60px) scale(0.96);
-    filter: blur(4px);
   }
 
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: blur(0);
   }
 }
 
@@ -600,7 +599,5 @@
   .applications-grid .application-card {
     animation: none !important;
     opacity: 1;
-    filter: none;
   }
 }
-
